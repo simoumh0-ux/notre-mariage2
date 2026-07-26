@@ -189,43 +189,7 @@ font-size: 12px;
 margin-top: 5px;
 }
 
-/* =========================
-QUIZ
-========================= */
 
-.quiz-card {
-max-width: 600px;
-margin: 40px auto 0;
-background: white;
-padding: 40px;
-border-radius: 20px;
-box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-}
-
-#answers {
-display: grid;
-gap: 12px;
-margin: 25px 0;
-}
-
-.answer-btn {
-width: 100%;
-background: #f5eee9;
-}
-
-.answer-btn:hover {
-background: #e8ddd5;
-}
-
-#next-btn {
-background: #333;
-color: white;
-}
-
-#score {
-margin-top: 20px;
-font-weight: 600;
-}
 
 /* =========================
 MESSAGE

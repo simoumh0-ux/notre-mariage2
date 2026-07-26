@@ -1,4 +1,15 @@
 /* =========================
+SUPABASE CONNECTION
+========================= */
+
+const SUPABASE_URL = "https://vczhrkixoylrrluctccc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7D57axBqPyobMeToP2RcwQ_XKn-yVgL";
+
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+/* =========================
 SCROLL TO INVITATION
 ========================= */
 
@@ -55,298 +66,54 @@ if (distance < 0) {
 
 }, 1000);
 
-/* =========================
-FAMILY CHALLENGE
-========================= */
-
-/* =========================
-FAMILY CHALLENGE
-========================= */
-
-let selectedTeam = null;
-
-let scoreMarie = 0;
-let scoreMariee = 0;
-
-
-/* =========================
-SELECT TEAM
-========================= */
-
-function selectTeam(team) {
-
-    selectedTeam = team;
-
-    const selectedTeamElement =
-        document.getElementById("selected-team");
-
-    if (team === "marié") {
-
-        selectedTeamElement.innerText =
-            "🤵‍♂️ Vous avez rejoint la Famille du Marié !";
-
-    } else {
-
-        selectedTeamElement.innerText =
-            "👰‍♀️ Vous avez rejoint la Famille de la Mariée !";
-
-    }
-
-    showChallenge();
-
-}
-
-
-/* =========================
-CHALLENGES
-========================= */
-
-const challenges = [
-
-    {
-        question: "Qui a proposé le mariage ? 💍",
-
-        answers: [
-            "Le marié 🤵‍♂️",
-            "La mariée 👰‍♀️",
-            "Les deux ❤️",
-            "Surprise 😂"
-        ],
-
-        correct: 0
-    },
-
-
-    {
-        question: "Qui a dit 'Je t'aime' en premier ? ❤️",
-
-        answers: [
-            "Le marié 🤵‍♂️",
-            "La mariée 👰‍♀️",
-            "Les deux en même temps 😂",
-            "Personne 😅"
-        ],
-
-        correct: 1
-    },
-
-
-    {
-        question: "Où les mariés vont-ils passer leur lune de miel ? ✈️",
-
-        answers: [
-            "Maroc 🇲🇦",
-            "France 🇫🇷",
-            "Turquie 🇹🇷",
-            "Secret 🤫"
-        ],
-
-        correct: 3
-    }
-
-];
-
-
-let currentChallenge = 0;
-
-
-/* =========================
-SHOW CHALLENGE
-========================= */
-
-function showChallenge() {
-
-    if (!selectedTeam) {
-        return;
-    }
-
-    const challenge =
-        challenges[currentChallenge];
-
-
-    document.getElementById("challenge-question")
-        .innerText = challenge.question;
-
-
-    const answersContainer =
-        document.getElementById("challenge-answers");
-
-
-    answersContainer.innerHTML = "";
-
-
-    challenge.answers.forEach(function(answer, index) {
-
-        const button =
-            document.createElement("button");
-
-
-        button.innerText = answer;
-
-
-        button.classList.add(
-            "challenge-answer"
-        );
-
-
-        button.onclick = function() {
-
-
-            // منع الضغط أكثر من مرة
-            const allButtons =
-                document.querySelectorAll(
-                    ".challenge-answer"
-                );
-
-
-            allButtons.forEach(function(btn) {
-
-                btn.disabled = true;
-
-            });
-
-
-            // الإجابة الصحيحة
-            if (index === challenge.correct) {
-
-
-                button.innerText =
-                    "✅ Bonne réponse ! +10 points";
-
-
-                // فريق العريس
-                if (selectedTeam === "marié") {
-
-
-                    scoreMarie += 10;
-
-
-                    document.getElementById(
-                        "score-marie"
-                    ).innerText = scoreMarie;
-
-
-                }
-
-                // فريق العروسة
-                else {
-
-
-                    scoreMariee += 10;
-
-
-                    document.getElementById(
-                        "score-mariee"
-                    ).innerText = scoreMariee;
-
-                }
-
-
-            }
-
-            // الإجابة الخاطئة
-            else {
-
-
-                button.innerText =
-                    "❌ Mauvaise réponse !";
-
-            }
-
-        };
-
-
-        answersContainer.appendChild(button);
-
-    });
-
-}
-
-
-/* =========================
-NEXT CHALLENGE
-========================= */
-
-function nextChallenge() {
-
-
-    // خاص الضيف يختار الفريق
-    if (!selectedTeam) {
-
-
-        alert(
-            "Choisissez d'abord votre famille 🤝"
-        );
-
-
-        return;
-
-    }
-
-
-    currentChallenge++;
-
-
-    // باقي الأسئلة
-    if (
-        currentChallenge <
-        challenges.length
-    ) {
-
-
-        showChallenge();
-
-    }
-
-
-    // سالاو الأسئلة
-    else {
-
-
-        document.getElementById(
-            "challenge-question"
-        ).innerText =
-            "🎉 Défi terminé ! Merci pour votre participation ❤️";
-
-
-        document.getElementById(
-            "challenge-answers"
-        ).innerHTML = "";
-
-
-        document.getElementById(
-            "challenge-next"
-        ).style.display = "none";
-
-    }
-
-}
 
 
 /* =========================
 MESSAGE
 ========================= */
 
-function sendMessage() {
+/* =========================
+SAVE MESSAGE TO SUPABASE
+========================= */
 
+async function sendMessage() {
 
-const message =
-    document.getElementById("message").value;
+    const message =
+        document.getElementById("message").value.trim();
 
-if (message.trim() === "") {
+    if (message === "") {
 
-    alert("Veuillez écrire un message 💌");
+        alert("Veuillez écrire un message 💌");
 
-    return;
+        return;
 
-}
+    }
 
-alert(
-    "Merci pour votre message ❤️\n\n" +
-    "Votre message a bien été enregistré !"
-);
+    const { error } = await supabaseClient
+        .from("messages")
+        .insert([
+            {
+                message: message
+            }
+        ]);
 
-document.getElementById("message").value = "";
+    if (error) {
 
+        console.error(error);
+
+        alert(
+            "Une erreur est survenue. Veuillez réessayer."
+        );
+
+        return;
+
+    }
+
+    alert(
+        "Merci pour votre message ❤️\n\n" +
+        "Votre message a bien été enregistré !"
+    );
+
+    document.getElementById("message").value = "";
 
 }

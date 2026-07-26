@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notre Mariage 💍</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <p class="welcome">AVEC JOIE ET BONHEUR</p>
+
+        <h1>Nous nous marions</h1>
+
+        <h2>lahsen & meryem</h2>
+
+        <p class="date">8 Août 2026</p>
+
+        <p class="invitation">
+            Nous avons le plaisir de vous inviter à célébrer
+            avec nous ce jour si spécial.
+        </p>
+
+         
+          
+        <a href="invitation.html" class="btn-invitation">Voir l'invitation 💌</a>
+
+    </div>
+
+</section>
+
+
+<!-- Invitation -->
+<section id="invitation" class="invitation-section">
+
+    <p class="small-title">NOTRE GRAND JOUR</p>
+
+    <h2>Vous êtes cordialement invités</h2>
+
+    <p>
+        Votre présence rendra notre bonheur encore plus grand.
+        Venez partager avec nous un moment rempli d'amour,
+        de joie et de beaux souvenirs.
+    </p>
+
+    <div class="details">
+
+        <div class="detail-card">
+            <span>📅</span>
+            <h3>Date</h3>
+            <p>8 Août 2026</p>
+        </div>
+
+ <div class="detail-card">
+          <span>📍</span>
+          <h3>Lieu</h3>
+         <p>Oujda, Maroc</p>
+
+      <a
+        href="https://maps.app.goo.gl/5wsRXfxMwcFcvi9eA"
+        target="_blank"
+        class="map-button"
+           >
+        Voir sur Google Maps 📍
+     </a>
+</div>
+
+        <div class="detail-card">
+            <span>🕐</span>
+            <h3>Heure</h3>
+            <p>20:00</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Countdown -->
+<section class="countdown-section">
+
+    <p class="small-title">LE GRAND JOUR APPROCHE</p>
+
+    <h2>Compte à rebours</h2>
+
+    <div id="countdown">
+
+        <div>
+            <span id="days">00</span>
+            <p>Jours</p>
+        </div>
+
+        <div>
+            <span id="hours">00</span>
+            <p>Heures</p>
+        </div>
+
+        <div>
+            <span id="minutes">00</span>
+            <p>Minutes</p>
+        </div>
+
+        <div>
+            <span id="seconds">00</span>
+            <p>Secondes</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Quiz -->
+<section class="quiz-section">
+
+    <!-- Family Challenge -->
+<section class="challenge-section">
+
+    <p class="small-title">UNE ACTIVITÉ POUR RAPPROCHER LES DEUX FAMILLES 🤝</p>
+
+    <h2>Défi des Deux Familles 🏆</h2>
+
+    <p>
+        Choisissez votre famille et participez au défi !
+        Chaque bonne réponse rapporte des points à votre équipe.
+    </p>
+
+    <div class="team-selection">
+
+        <div class="team-card" onclick="selectTeam('marié')">
+            <span>🤵‍♂️</span>
+            <h3>Famille du Marié</h3>
+            <button>Rejoindre l'équipe</button>
+        </div>
+
+        <div class="team-card" onclick="selectTeam('mariée')">
+            <span>👰‍♀️</span>
+            <h3>Famille de la Mariée</h3>
+            <button>Rejoindre l'équipe</button>
+        </div>
+
+    </div>
+
+    <div id="selected-team"></div>
+
+<div id="challenge-box">
+
+    <h3 id="challenge-question">
+        Choisissez votre famille pour commencer 🎯
+    </h3>
+
+    <div id="challenge-answers"></div>
+
+    <button id="challenge-next" onclick="nextChallenge()">
+        Question suivante ➡️
+    </button>
+
+</div>
+
+    <div class="scores">
+
+        <div>
+            <h3>🤵‍♂️ Famille du Marié</h3>
+            <span id="score-marie">0</span>
+            <p>points</p>
+        </div>
+
+        <div>
+            <h3>👰‍♀️ Famille de la Mariée</h3>
+            <span id="score-mariee">0</span>
+            <p>points</p>
+        </div>
+
+    </div>
+
+</section>
+
+</section>
+
+
+<!-- Message -->
+<section class="message-section">
+
+    <p class="small-title">UN PETIT MOT POUR NOUS 💌</p>
+
+    <h2>Laissez-nous un message</h2>
+
+    <textarea
+        id="message"
+        placeholder="Écrivez votre message pour les mariés..."
+    ></textarea>
+
+    <br>
+
+    <button onclick="sendMessage()">
+        Envoyer le message 💌
+    </button>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    <h2>lahsen & meryem</h2>
+
+    <p>Merci de partager ce moment avec nous ❤️</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+
+
+</body>
+</html>
